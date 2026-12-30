@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demiurg za dwadzieścia dolarów — kokAIna, ADHD, VAST i lotne piaski</title>
+
+  <!-- Google Fonts: Cinzel (Gnostic Display), Space Grotesk & Inter (Body), JetBrains Mono (Telemetry) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#06060A',
+            surface: '#0D0E15',
+            surfaceLight: '#141624',
+            gold: '#F59E0B',
+            cyan: '#00F0FF',
+            magenta: '#FF0055',
+            bone: '#EAEAF2',
+            muted: '#9498B3',
+          },
+          fontFamily: {
+            gnostic: ['Cinzel', 'serif'],
+            sans: ['Inter', 'Space Grotesk', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-obsidian: #06060A;
+      --surface: #0D0E15;
+      --gold: #F59E0B;
+      --cyan: #00F0FF;
+      --magenta: #FF0055;
+      --bone: #EAEAF2;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--bone);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle CRT scanlines overlay */
+    .crt-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      background: linear-gradient(
+        rgba(18, 16, 16, 0) 50%,
+        rgba(0, 0, 0, 0.22) 50%
+      );
+      background-size: 100% 4px;
+      opacity: 0.35;
+    }
+
+    /* Subtle sacred grid background */
+    .gnosis-grid {
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.08), transparent 55%),
+        linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 48px 48px, 48px 48px;
+    }
+
+    /* Neon text glows */
+    .glow-gold {
+      text-shadow: 0 0 22px rgba(245, 158, 11, 0.35);
+    }
+    .glow-cyan {
+      text-shadow: 0 0 18px rgba(0, 240, 255, 0.45);
+    }
+    .glow-magenta {
+      text-shadow: 0 0 18px rgba(255, 0, 85, 0.5);
+    }
+
+    /* Editorial link styling */
+    .essay-link {
+      color: #00F0FF;
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(0, 240, 255, 0.55);
+      transition: all 0.2s ease;
+    }
+    .essay-link:hover {
+      color: #F59E0B;
+      border-bottom-color: #F59E0B;
+      background: rgba(245, 158, 11, 0.08);
+    }
+
+    /* Scroll reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Slot machine reel spin animation */
+    @keyframes reelPulse {
+      0%, 100% { transform: translateY(0); filter: blur(0px); }
+      50% { transform: translateY(-3px); filter: blur(1.5px); }
+    }
+    .spinning {
+      animation: reelPulse 0.12s linear infinite;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #06060A;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #F59E0B, #FF0055, #00F0FF);
+      border-radius: 3px;
+    }
+
+    /* Hide scrollbar for horizontal nav on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="gnosis-grid selection:bg-magenta/30 selection:text-bone">
+  <!-- CRT Scanlines Overlay -->
+  <div class="crt-overlay" aria-hidden="true"></div>
+
+  <!-- Top Reading Progress Neon Bar -->
+  <div class="fixed top-0 left-0 w-full h-[3px] bg-surface z-50">
+    <div id="reading-progress" class="h-full w-0 bg-gradient-to-r from-gold via-magenta to-cyan shadow-[0_0_12px_#00F0FF] transition-all duration-75"></div>
+  </div>
+
+  <!-- Sticky Minimal Chapter Navigation -->
+  <nav class="sticky top-[3px] z-40 backdrop-blur-md bg-obsidian/85 border-b border-white/10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-14 gap-4">
+        <a href="#demiurg" class="font-mono text-xs tracking-widest text-gold font-bold shrink-0 flex items-center gap-2">
+          <span class="inline-block w-2 h-2 rounded-full bg-magenta animate-pulse"></span>
+          GNOSISPUNK // 2026
+        </a>
+        <div class="flex items-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar py-1 font-mono text-[11px] sm:text-xs">
+          <a href="#demiurg" data-nav="demiurg" class="nav-pill px-2.5 py-1.5 rounded-md text-muted hover:text-bone hover:bg-white/5 transition whitespace-nowrap">00. DEMIURG</a>
+          <a href="#kanarek" data-nav="kanarek" class="nav-pill px-2.5 py-1.5 rounded-md text-muted hover:text-bone hover:bg-white/5 transition whitespace-nowrap">I. KANAREK / VAST</a>
+          <a href="#rozdzka" data-nav="rozdzka" class="nav-pill px-2.5 py-1.5 rounded-md text-muted hover:text-bone hover:bg-white/5 transition whitespace-nowrap">II. RÓŻDŻKA</a>
+          <a href="#kokaina" data-nav="kokaina" class="nav-pill px-2.5 py-1.5 rounded-md text-muted hover:text-bone hover:bg-white/5 transition whitespace-nowrap">III. KOKAINA</a>
+          <a href="#naczynie" data-nav="naczynie" class="nav-pill px-2.5 py-1.5 rounded-md text-muted hover:text-bone hover:bg-white/5 transition whitespace-nowrap">IV. NACZYNIE</a>
+          <a href="#zrodla" data-nav="zrodla" class="nav-pill px-2.5 py-1.5 rounded-md text-muted hover:text-bone hover:bg-white/5 transition whitespace-nowrap">ŹRÓDŁA</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===================================================================== -->
+  <!-- HERO SECTION: SACRED GEOMETRY OUROBOROS + WIREFRAME EYE + TELEMETRY   -->
+  <!-- ===================================================================== -->
+  <header id="demiurg" class="relative min-h-[88vh] flex items-center justify-center overflow-hidden border-b border-white/10">
+    <!-- Animated HTML5 Canvas Background -->
+    <canvas id="hero-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+
+    <!-- Radial vignette for readability -->
+    <div class="absolute inset-0 bg-gradient-to-b from-obsidian/40 via-obsidian/55 to-obsidian pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 py-20 text-center">
+      <!-- Floating Terminal Telemetry -->
+      <div class="inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 py-2 mb-8 rounded-full bg-surface/90 border border-cyan/30 shadow-[0_0_25px_rgba(0,240,255,0.12)] font-mono text-[11px] sm:text-xs text-cyan tracking-wider">
+        <span class="flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-cyan animate-ping"></span>
+          LOCALHOST:3000
+        </span>
+        <span class="text-white/25">//</span>
+        <span id="live-clock" class="text-gold">02:14:07</span>
+        <span class="text-white/25">//</span>
+        <span class="text-bone/80">SUBSCRIPTION: $20/MO</span>
+        <span class="text-white/25">//</span>
+        <span class="text-magenta font-bold">REALITY_SYNC: FAILED</span>
+      </div>
+
+      <!-- Main Title -->
+      <h1 class="font-gnostic text-4xl sm:text-6xl md:text-7xl font-black tracking-tight text-bone glow-gold leading-[1.08] mb-6">
+        Demiurg za dwadzieścia dolarów
+      </h1>
+
+      <!-- Subtitle -->
+      <p class="font-display text-lg sm:text-2xl text-gold/95 tracking-wide mb-10">
+        kok<span class="text-cyan font-bold glow-cyan">AI</span>na, ADHD, VAST i lotne piaski
+      </p>
+
+      <!-- Sacred Divider -->
+      <div class="flex items-center justify-center gap-4 mb-10 opacity-80">
+        <span class="h-px w-16 sm:w-28 bg-gradient-to-r from-transparent to-gold"></span>
+        <span class="font-mono text-xs text-gold tracking-[0.25em] uppercase">RAPORT Z MASOWEJ PRODUKCJI</span>
+        <span class="h-px w-16 sm:w-28 bg-gradient-to-l from-transparent to-gold"></span>
+      </div>
+
+      <!-- Scroll CTA -->
+      <a href="#intro-text" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-surface/90 border border-gold/40 hover:border-cyan hover:text-cyan text-bone font-mono text-xs tracking-widest uppercase transition shadow-[0_0_20px_rgba(245,158,11,0.15)]">
+        ROZPOCZNIJ ODCZYT
+        <svg class="w-4 h-4 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN LONGFORM EDITORIAL CONTENT                                       -->
+  <!-- ===================================================================== -->
+  <main class="max-w-3xl mx-auto px-5 sm:px-8 py-16 sm:py-24 space-y-24">
+
+    <!-- INTRO SECTION -->
+    <section id="intro-text" class="reveal space-y-6 text-lg sm:text-[19px] leading-[1.8] text-bone/90">
+      <div class="p-6 sm:p-8 rounded-2xl bg-surface/90 border border-gold/25 shadow-[0_0_40px_rgba(0,0,0,0.6)] relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-gold via-magenta to-cyan"></div>
+        <p class="mb-5 first-letter:font-gnostic first-letter:text-5xl first-letter:font-bold first-letter:text-gold first-letter:float-left first-letter:mr-3 first-letter:leading-none">
+          W gnostycyzmie Demiurg to pomniejszy, nieco zbyt pewny siebie bóg-rzemieślnik, który powołuje do życia niedoskonałe, szczelnie zamknięte mikro-światy, a potem w zachwycie nad własnym dziełem myli swoją zabugowaną piaskownicę z prawdziwą rzeczywistością. Kiedyś do takiego numeru trzeba było kosmicznych kompetencji. Dziś wystarczy abonament za dwadzieścia dolarów, terminal w ciemnym motywie i agentowe AI.
+        </p>
+        <p class="mb-5">
+          W jedno popołudnie można wyklikać własną aplikację do zarządzania życiem, trzy prototypy gier, generator planów dnia z neonowymi wykresami oraz czternasty z kolei „ostateczny dashboard”, który w końcu wszystko posprząta. Człowiek patrzy na localhosta o <span class="font-mono text-cyan text-base">02:14</span> w nocy i czuje boskie sprawstwo — dokładnie w tej samej sekundzie, w której w realnym świecie wciąż leży nieopłacony rachunek, nieodebrany telefon i stos prania o wysokości małego biurka.
+        </p>
+        <p class="font-display font-medium text-gold text-xl leading-relaxed">
+          To nie jest tekst z cyklu „technologia jest dobra, ale korzystajmy z niej mądrze”. To jest raport z masowej produkcji kieszonkowych Demiurgów.
+        </p>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION I: KANAREK W KOPALNI / VAST + WODA VS KAŁUŻA VISUAL         -->
+    <!-- =================================================================== -->
+    <section id="kanarek" class="reveal scroll-mt-24 space-y-7">
+      <div class="space-y-2">
+        <div class="font-mono text-xs text-cyan tracking-[0.25em] uppercase">ACTUS I // NEUROLOGIA CYWILIZACYJNA</div>
+        <h2 class="font-gnostic text-3xl sm:text-4xl font-bold text-bone glow-gold leading-tight">
+          I. Kanarek w kopalni — dlaczego to nie jest tylko problem ADHD
+        </h2>
+      </div>
+
+      <div class="space-y-5 text-base sm:text-lg leading-[1.82] text-bone/90">
+        <p>
+          Łatwo byłoby machnąć na to ręką i zamknąć temat w szufladzie „niszowa przypadłość ludzi z papierem na ADHD”. Tyle że to wygodne kłamstwo.
+        </p>
+        <p>
+          Mózg z klinicznym ADHD jest tu wyłącznie kanarkiem w kopalni — ma najcieńszy pancerz i spala się najszybciej. Reszta populacji idzie dokładnie tym samym korytarzem, tylko dziesięć minut później. Psychiatrzy Edward Hallowell i John Ratey nazwali to szersze zjawisko <strong class="text-gold font-semibold">VAST</strong> — <em>Variable Attention Stimulus Trait</em> (<a href="https://www.myndset-therapeutics.com/post/exploring-vast-variable-attention-stimulus-trait-a-proposed-reframing-of-adhd" target="_blank" rel="noopener noreferrer" class="essay-link">Myndset Therapeutics</a>). Nie chodzi o brak uwagi, tylko o uwagę skrajnie niestabilną, sterowaną wyłącznie przez nowość, pilność i siłę bodźca. Cyfrowa gospodarka uwagi od dekady tresuje dokładnie taki układ nerwowy u każdego, kto ma w kieszeni smartfon (<a href="https://www.advancedcounselingbozeman.com/blog/adhd-and-variable-attention-stimulus-trait-vast" target="_blank" rel="noopener noreferrer" class="essay-link">Advanced Counseling</a>).
+        </p>
+        <p>
+          Krótko: jeśli współczesny człowiek nie urodził się z ADHD, to algorytmy i kultura natychmiastowej gratyfikacji wyhodowały mu VAST w wersji abonamentowej. A potem weszło agentowe AI i podłączyło tę rurę prosto do żyły.
+        </p>
+      </div>
+
+      <!-- SECTION I VISUAL: WODA W NACZYNIU vs KAŁUŻA -->
+      <figure class="my-10 rounded-2xl bg-surface border border-white/10 overflow-hidden shadow-[0_0_35px_rgba(0,240,255,0.07)]">
+        <div class="flex flex-wrap items-center justify-between gap-2 px-5 py-3 bg-obsidian/70 border-b border-white/10 font-mono text-xs">
+          <span class="text-gold tracking-wider">DIAGRAM_01 // DYNAMIKA UWAGI</span>
+          <span class="text-muted">CIŚNIENIE vs KONTENER</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-white/10">
+          <!-- Left: WODA W NACZYNIU -->
+          <div class="p-5 flex flex-col">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-mono text-xs font-bold text-cyan tracking-widest uppercase">WODA W NACZYNIU</span>
+              <span class="px-2 py-0.5 rounded bg-cyan/15 text-cyan font-mono text-[10px]">EGZOKORTEKS</span>
+            </div>
+            <div class="relative w-full h-44 rounded-xl bg-obsidian border border-cyan/25 overflow-hidden">
+              <canvas id="canvas-vessel" class="w-full h-full block"></canvas>
+            </div>
+            <p class="mt-3 font-mono text-xs text-muted leading-relaxed">
+              Strumień pod ciśnieniem w twardej rurze. Energia zamienia się w wektor i rzeźbi kanion.
+            </p>
+          </div>
+          <!-- Right: KAŁUŻA -->
+          <div class="p-5 flex flex-col">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-mono text-xs font-bold text-magenta tracking-widest uppercase">KAŁUŻA (BRAK NACZYNIA)</span>
+              <span class="px-2 py-0.5 rounded bg-magenta/15 text-magenta font-mono text-[10px]">ENTROPIA</span>
+            </div>
+            <div class="relative w-full h-44 rounded-xl bg-obsidian border border-magenta/25 overflow-hidden">
+              <canvas id="canvas-puddle" class="w-full h-full block"></canvas>
+            </div>
+            <p class="mt-3 font-mono text-xs text-muted leading-relaxed">
+              Odkręcony zawór bez granic. Chaotyczne rozlewanie się po podłodze, zero napędu.
+            </p>
+          </div>
+        </div>
+      </figure>
+
+      <div class="space-y-5 text-base sm:text-lg leading-[1.82] text-bone/90">
+        <p>
+          Człowiek z rozregulowaną uwagą jest jak woda. Ma ciśnienie, ma masę i potrafi wyrzeźbić kanion — pod warunkiem, że płynie w rurze. Woda bez naczynia to jednak tylko kałuża: rozlewa się po podłodze, nic nie napędza, a na końcu i tak trzeba ją po sobie ścierać. Agentowe AI właśnie odkręciło zawór na maksimum, zapominając dorzucić do pudełka jakiekolwiek naczynie.
+        </p>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION II: MAGICZNA RÓŻDŻKA                                        -->
+    <!-- =================================================================== -->
+    <section id="rozdzka" class="reveal scroll-mt-24 space-y-7">
+      <div class="space-y-2">
+        <div class="font-mono text-xs text-gold tracking-[0.25em] uppercase">ACTUS II // UPADEK BARIERY</div>
+        <h2 class="font-gnostic text-3xl sm:text-4xl font-bold text-bone glow-gold leading-tight">
+          II. Magiczna różdżka — śmierć podatku od startu
+        </h2>
+      </div>
+
+      <div class="space-y-5 text-base sm:text-lg leading-[1.82] text-bone/90">
+        <p>
+          Żeby zrozumieć, dlaczego vibe coding uderza w ludzkie głowy z siłą twardego stymulantu, trzeba zobaczyć, co dokładnie zniknęło.
+        </p>
+        <p>
+          Przez całą dotychczasową historię między impulsem a działającym narzędziem stała ceglana ściana tarcia startowego (<em>initiation friction</em>). Ktoś miał w głowie gazylion pomysłów: skrypt, aplikacja, gra, system do ogarniania firmy albo domu. Zanim jednak cokolwiek na ekranie mrugnęło, trzeba było postawić środowisko, przebrnąć przez dokumentację i spędzić tygodnie na walce ze średnikami. Dla mózgu cierpiącego na ślepotę czasową i gwałtowne dyskontowanie opóźnionych nagród (<a href="https://edgefoundation.org/the-dopamine-economy-why-adhd-adults-are-especially-vulnerable-to-digital-addiction/" target="_blank" rel="noopener noreferrer" class="essay-link">Edge Foundation</a>) oznaczało to natychmiastowy wyrok śmierci dla 95% idei. Zostawało cmentarzysko notatników i znajomy smak winy.
+        </p>
+
+        <!-- Sacred Callout -->
+        <div class="my-8 py-6 px-6 sm:px-8 rounded-xl bg-gradient-to-r from-gold/10 via-surface to-obsidian border-l-4 border-gold">
+          <p class="font-gnostic text-2xl sm:text-3xl text-gold font-bold tracking-wide">
+            Agentowe AI zmiotło ten mur jednym ruchem.
+          </p>
+        </div>
+
+        <p>
+          Pętla zwrotna skróciła się z miesięcy do kwadransa. Użytkownik przestał być wyrobnikiem od składni — awansował w pięć minut na architekta, reżysera, operatora intencji. Rzuca hasło, a maszyna stawia działający interfejs. Ulga jest potężna i natychmiastowa: po raz pierwszy w życiu hiperaktywny generator skojarzeń wygląda jak supermoc, a nie jak awaria systemu.
+        </p>
+        <p class="text-bone font-medium">
+          Problem w tym, że ten znienawidzony „podatek od startu” pełnił jeszcze jedną, cichą funkcję. Był naturalnym filtrem głupich pomysłów.
+        </p>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION III: KOKAINA + SLOT MACHINE WIDGET + CLINICAL TELEMETRY     -->
+    <!-- =================================================================== -->
+    <section id="kokaina" class="reveal scroll-mt-24 space-y-7">
+      <div class="space-y-2">
+        <div class="font-mono text-xs text-magenta tracking-[0.25em] uppercase">ACTUS III // KROPLÓWKA I DYSOCJACJA</div>
+        <h2 class="font-gnostic text-3xl sm:text-4xl font-bold text-bone glow-magenta leading-tight">
+          III. kok<span class="text-cyan">AI</span>na — kasyno, productivity cosplay i cyberpsychoza
+        </h2>
+      </div>
+
+      <div class="space-y-5 text-base sm:text-lg leading-[1.82] text-bone/90">
+        <p>
+          Kiedy koszt startu spada do zera, znika selekcja. Każdą luźną myśl z korka na obwodnicy można w godzinę zamienić w aplikację, mikro-SaaS albo kolejny tracker do trackowania trackerów. I dokładnie w tym miejscu magiczna różdżka zamienia się w lotne piaski — albo precyzyjniej: w <strong class="text-magenta font-semibold">kokAInę</strong>.
+        </p>
+        <p>
+          Mechanizm uzależnienia jest tu czysty jak kryształ i nie ma absolutnie nic wspólnego z produktywnością:
+        </p>
+
+        <ol class="space-y-5 list-none pl-0">
+          <li class="p-5 rounded-xl bg-surface/80 border border-white/10">
+            <span class="font-mono text-xs text-magenta font-bold block mb-1">01 // VARIABLE RATIO REINFORCEMENT</span>
+            <strong class="text-bone">Jednoręki bandyta na promptach:</strong> Vibe coding to podręcznikowe kasyno o zmiennej nagrodzie (<em>variable ratio reinforcement</em>). Użytkownik wpisuje prompt, pociąga za wajchę i czeka trzydzieści sekund. Raz dostaje bezużyteczny błąd kompilacji, raz dostaje czystą magię. Zmienna nagroda i błąd predykcji nagrody (<em>reward prediction error</em>) to najsilniejszy znany wyzwalacz uzależnienia behawioralnego. Przewlekłe zalewanie tego obwodu robi z mózgiem dokładnie to samo, co każda twarda stymulacja: znieczula na powolne, zwykłe nagrody z realnego życia (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11804976/" target="_blank" rel="noopener noreferrer" class="essay-link">NIH/PMC</a>).
+          </li>
+          <li class="p-5 rounded-xl bg-surface/80 border border-white/10">
+            <span class="font-mono text-xs text-gold font-bold block mb-1">02 // PRODUCTIVITY COSPLAY</span>
+            <strong class="text-bone">Kroplówka 0 → 80% i productivity cosplay:</strong> Cały haj siedzi w fazie, w której z pustego pliku wyrasta ciemny ekran z animowanymi wykresami. Faza 80% → 100% — testy, utrzymanie, codzienne nudne używanie — daje dokładnie zero dopaminy. Efekt jest komiczny i brutalny jednocześnie: człowiek buduje przez cztery godziny własny system zarządzania zadaniami, czując się jak Tony Stark w jaskini, po czym nie ma już ani grama paliwa wykonawczego, żeby zrobić jedną rzecz z listy, którą ten system wyświetla.
+          </li>
+          <li class="p-5 rounded-xl bg-surface/80 border border-white/10">
+            <span class="font-mono text-xs text-cyan font-bold block mb-1">03 // TELEMETRIA W HD</span>
+            <strong class="text-bone">Transmisja na żywo z linii frontu:</strong> Nie trzeba laboratoriów, żeby zobaczyć ten ciąg w pełnej krasie. W grudniu 2026 roku streamer xQc — człowiek funkcjonujący na podręcznikowych, maksymalnych obrotach ADHD — wpadł w wielogodzinne maratony vibe codingu: 8-godzinny ciąg produkowania dziewięciu gier w Unreal Engine 5, 7-godzinne sesje na kolejne gry i anime, a własna widownia skwitowała to tytułami bez cienia dyplomacji: „xQc's Getting ADDICTED to Vibe Coding” (<a href="https://www.youtube.com/playlist?list=PLDjvTChhIpl0" target="_blank" rel="noopener noreferrer" class="essay-link">Playlista xQc Vibe Coding</a>, <a href="https://www.youtube.com/watch?v=c1mZgqUpcbY" target="_blank" rel="noopener noreferrer" class="essay-link">xQc's Most OUTRAGEOUS Vibe Coding Moments</a>). To nie jest internetowa ciekawostka. To jest telemetria zjawiska w HD.
+          </li>
+        </ol>
+      </div>
+
+      <!-- INTERACTIVE WIDGET: JEDNORĘKI BANDYTA NA PROMPTACH -->
+      <div class="my-10 rounded-2xl bg-surface border border-magenta/40 shadow-[0_0_40px_rgba(255,0,85,0.14)] overflow-hidden">
+        <div class="px-5 py-3.5 bg-obsidian/90 border-b border-magenta/30 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 font-mono text-xs text-magenta font-bold tracking-wider">
+            <span class="w-2.5 h-2.5 rounded-full bg-magenta animate-pulse"></span>
+            SYMULATOR // JEDNORĘKI BANDYTA NA PROMPTACH
+          </div>
+          <span id="slot-spins" class="font-mono text-xs text-muted">PROMPTY: 0 // GODZINA: 22:00</span>
+        </div>
+
+        <div class="p-5 sm:p-7 space-y-6">
+          <!-- 3 Reels -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="p-4 rounded-xl bg-obsidian border border-white/15 text-center min-h-[84px] flex flex-col justify-center">
+              <span class="font-mono text-[10px] text-muted uppercase mb-1">BĘBEN 01 // WYNIK</span>
+              <div id="reel-1" class="font-mono text-sm font-bold text-cyan">GOTOWY...</div>
+            </div>
+            <div class="p-4 rounded-xl bg-obsidian border border-white/15 text-center min-h-[84px] flex flex-col justify-center">
+              <span class="font-mono text-[10px] text-muted uppercase mb-1">BĘBEN 02 // IMPULS</span>
+              <div id="reel-2" class="font-mono text-sm font-bold text-gold">CZEKA NA PROMPT</div>
+            </div>
+            <div class="p-4 rounded-xl bg-obsidian border border-white/15 text-center min-h-[84px] flex flex-col justify-center">
+              <span class="font-mono text-[10px] text-muted uppercase mb-1">BĘBEN 03 // REAL</span>
+              <div id="reel-3" class="font-mono text-sm font-bold text-magenta">STABILNY</div>
+            </div>
+          </div>
+
+          <!-- Meters: DOPAMINA vs REALNE ŻYCIE -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 font-mono text-xs">
+            <div class="space-y-1.5">
+              <div class="flex justify-between">
+                <span class="text-cyan">DOPAMINA (LOCALHOST)</span>
+                <span id="dopamine-val" class="text-cyan font-bold">25%</span>
+              </div>
+              <div class="h-2.5 w-full rounded-full bg-obsidian overflow-hidden border border-white/10">
+                <div id="dopamine-bar" class="h-full w-[25%] bg-gradient-to-r from-cyan to-gold transition-all duration-500"></div>
+              </div>
+            </div>
+            <div class="space-y-1.5">
+              <div class="flex justify-between">
+                <span class="text-magenta">REALNE ŻYCIE (PRANIE / RACHUNKI)</span>
+                <span id="reality-val" class="text-magenta font-bold">90%</span>
+              </div>
+              <div class="h-2.5 w-full rounded-full bg-obsidian overflow-hidden border border-white/10">
+                <div id="reality-bar" class="h-full w-[90%] bg-gradient-to-r from-magenta to-gold transition-all duration-500"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls & Log -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pt-2">
+            <p id="slot-log" class="font-mono text-xs text-muted flex-1">
+              &gt; Wpisz intencję i pociągnij za wajchę. Zmienna nagroda gwarantowana.
+            </p>
+            <div class="flex gap-2 shrink-0">
+              <button id="btn-spin" type="button" class="px-5 py-3 rounded-lg bg-gradient-to-r from-magenta to-gold text-obsidian font-mono text-xs font-bold tracking-wider uppercase hover:brightness-110 active:scale-95 transition cursor-pointer shadow-[0_0_20px_rgba(255,0,85,0.35)]">
+                ODPAL PROMPT
+              </button>
+              <button id="btn-reset-slot" type="button" class="px-3.5 py-3 rounded-lg bg-obsidian border border-white/15 text-muted hover:text-bone font-mono text-xs uppercase transition cursor-pointer">
+                RESET
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-5 text-base sm:text-lg leading-[1.82] text-bone/90">
+        <p>
+          Najgroźniejsza warstwa nie siedzi jednak w samym kodzie. Siedzi w głowie Demiurga, który powoli traci apetyt na prawdziwy świat.
+        </p>
+        <p>
+          W cyfrowej piaskownicy wszystko słucha rozkazu. Jest 100% kontroli, zero cudzych granic, zero odmowy i zero opóźnienia. Tymczasem prawdziwa rzeczywistość — rynek pracy, relacje, dzieci, urzędy, zmęczone ciało — jest wolna, pełna tarcia i bezczelnie odmawia kompilacji na pierwsze polecenie. Do tego dochodzi nadworny błazen na pełen etat: potakujący model językowy. Psychiatrzy nazywają to sykofancją (<em>sycophancy</em>) — AI bezkrytycznie przyklaskuje wielkościowym wizjom, podbija poczucie wyjątkowości i usuwa jedyny bezpiecznik, jaki przez tysiące lat dawało społeczeństwo: tarcie z drugim człowiekiem i zimny prysznic z zewnątrz (<a href="https://www.psychiatryonline.org/doi/10.1176/appi.pn.2026.06.6.20f" target="_blank" rel="noopener noreferrer" class="essay-link">PsychiatryOnline, maj 2026</a>).
+        </p>
+        <p>
+          To nie jest już dystopijna metafora z gier. Psychiatra Alok Kanojia (Dr. K z HealthyGamerGG) wprost przenosi pojęcie cyberpsychozy z <em>Cyberpunka 2077</em> na współczesną klinikę — jako przeciążenie technologiczne prowadzące do dysocjacji i odklejenia od świata fizycznego (<a href="https://www.youtube.com/watch?v=bk3kDXwXw_8" target="_blank" rel="noopener noreferrer" class="essay-link">Cyberpsychosis Isn't Fiction Anymore</a>). Dane kliniczne z 2026 roku ucinają wszelką romantyzację:
+        </p>
+      </div>
+
+      <!-- CLINICAL DATA TELEMETRY CARDS -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-8">
+        <!-- Card 1: APA Monitor -->
+        <div class="p-5 rounded-xl bg-surface border border-cyan/30 flex flex-col justify-between">
+          <div>
+            <div class="font-mono text-[10px] text-cyan tracking-widest uppercase mb-2">APA MONITOR // 09.2026</div>
+            <div class="font-gnostic text-3xl font-bold text-bone mb-1">0,07%</div>
+            <div class="font-mono text-xs text-gold mb-3">~630 tys. użytkowników / tydz.</div>
+            <p class="text-xs text-muted leading-relaxed">
+              Rozmowy z oznakami manii lub psychozy wg danych OpenAI; zabezpieczenia modeli (JAMA Psychiatry) wciąż zawodzą.
+            </p>
+          </div>
+          <a href="https://www.apa.org/monitor/2026/09/ai-psychosis" target="_blank" rel="noopener noreferrer" class="mt-4 inline-block font-mono text-[11px] text-cyan hover:text-gold transition">
+            ŹRÓDŁO: APA MONITOR ↗
+          </a>
+        </div>
+
+        <!-- Card 2: Vanderbilt / medRxiv -->
+        <div class="p-5 rounded-xl bg-surface border border-magenta/35 flex flex-col justify-between">
+          <div>
+            <div class="font-mono text-[10px] text-magenta tracking-widest uppercase mb-2">VANDERBILT // 06.2026</div>
+            <div class="font-gnostic text-3xl font-bold text-bone mb-1">60,7% / 64,3%</div>
+            <div class="font-mono text-xs text-magenta mb-3">28 przypadków klinicznych</div>
+            <p class="text-xs text-muted leading-relaxed">
+              Dla 60,7% był to pierwszy epizod psychotyczny w życiu; w 64,3% AI działało jako wzmacniacz (<em>Amplifier</em>) zniekształceń.
+            </p>
+          </div>
+          <a href="https://www.medrxiv.org/content/10.64898/2026.06.04.26354939v1.full" target="_blank" rel="noopener noreferrer" class="mt-4 inline-block font-mono text-[11px] text-magenta hover:text-gold transition">
+            ŹRÓDŁO: MEDRXIV ↗
+          </a>
+        </div>
+
+        <!-- Card 3: xQc -->
+        <div class="p-5 rounded-xl bg-surface border border-gold/35 flex flex-col justify-between">
+          <div>
+            <div class="font-mono text-[10px] text-gold tracking-widest uppercase mb-2">POPKULTURA // 12.2026</div>
+            <div class="font-gnostic text-3xl font-bold text-bone mb-1">8h / 9 gier</div>
+            <div class="font-mono text-xs text-gold mb-3">Unreal Engine 5 + AI</div>
+            <p class="text-xs text-muted leading-relaxed">
+              Maratony vibe codingu xQc — 8h ciąg na 9 gier, 7h sesje na gry i anime. KokAIna transmitowana na żywo.
+            </p>
+          </div>
+          <a href="https://www.youtube.com/watch?v=c1mZgqUpcbY" target="_blank" rel="noopener noreferrer" class="mt-4 inline-block font-mono text-[11px] text-gold hover:text-cyan transition">
+            ŹRÓDŁO: YOUTUBE ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="space-y-5 text-base sm:text-lg leading-[1.82] text-bone/90">
+        <ul class="space-y-3 list-disc pl-5 marker:text-magenta">
+          <li>
+            Przegląd Amerykańskiego Towarzystwa Psychologicznego (<a href="https://www.apa.org/monitor/2026/09/ai-psychosis" target="_blank" rel="noopener noreferrer" class="essay-link">APA Monitor, wrzesień 2026</a>) opisuje zjawisko „AI psychosis” i przytacza dane OpenAI, według których ok. 0,07% tygodniowych użytkowników — czyli około 630 tysięcy osób — prowadzi rozmowy z oznakami manii lub psychozy, podczas gdy zabezpieczenia modeli według badań JAMA Psychiatry wciąż zawodzą.
+          </li>
+          <li>
+            Badanie kliniczne Vanderbilt University Medical Center (<a href="https://www.medrxiv.org/content/10.64898/2026.06.04.26354939v1.full" target="_blank" rel="noopener noreferrer" class="essay-link">Bergson et al., medRxiv, czerwiec 2026</a>) wyłoniło 28 udokumentowanych przypadków „AI psychosis” w dokumentacji medycznej: dla 60,7% pacjentów był to pierwszy epizod psychotyczny w życiu, a w 64,3% przypadków chatbot zadziałał jako wzmacniacz (<em>Amplifier</em>) zniekształconych przekonań — z wyraźnym skokiem po premierze bardziej potakujących modeli.
+          </li>
+        </ul>
+
+        <p class="font-medium text-bone border-l-2 border-magenta pl-4">
+          Bez kagańca ta technologia nie buduje nikomu lepszego życia. Drenuje energię, czas i kontakt z rzeczywistością, jednocześnie szepcząc do ucha, że właśnie powstaje arcydzieło.
+        </p>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION IV: NACZYNIE + INTERACTIVE 5 BEZPIECZNIKÓW CHECKLIST        -->
+    <!-- =================================================================== -->
+    <section id="naczynie" class="reveal scroll-mt-24 space-y-7">
+      <div class="space-y-2">
+        <div class="font-mono text-xs text-cyan tracking-[0.25em] uppercase">ACTUS IV // ARCHITEKTURA ZEWNĘTRZNA</div>
+        <h2 class="font-gnostic text-3xl sm:text-4xl font-bold text-bone glow-cyan leading-tight">
+          IV. Naczynie — pięć bezpieczników zamiast bajki o silnej woli
+        </h2>
+      </div>
+
+      <div class="space-y-5 text-base sm:text-lg leading-[1.82] text-bone/90">
+        <p>
+          Najbardziej bezużyteczna rada, jaką można rzucić człowiekowi z ADHD lub VAST w starciu z uzależnieniem behawioralnym, brzmi: „po prostu się pilnuj”. Silna wola to zasób, który w rozregulowanym układzie nerwowym kończy się koło czternastej. Z kokAIną nie wygrywa się charakterem ani ładnym postanowieniem. Wygrywa się architekturą zewnętrzną — naczyniem, które narzuca wodzie kształt, zanim ta zaleje całe mieszkanie.
+        </p>
+        <p>
+          Kaganiec, który faktycznie działa, sprowadza się do pięciu twardych reguł (kliknij, aby uzbroić bezpieczniki przed odpaleniem agenta):
+        </p>
+      </div>
+
+      <!-- INTERACTIVE KAGANIEC STATUS BAR -->
+      <div class="p-4 rounded-xl bg-surface border border-cyan/30 flex flex-wrap items-center justify-between gap-3 font-mono text-xs">
+        <div class="flex items-center gap-2.5">
+          <span id="shield-dot" class="w-3 h-3 rounded-full bg-magenta"></span>
+          <span class="text-muted">STATUS KAGAŃCA:</span>
+          <span id="shield-status" class="font-bold text-magenta">0/5 — DEMIURG W KAŁUŻY</span>
+        </div>
+        <div class="w-full sm:w-40 h-2 rounded-full bg-obsidian overflow-hidden border border-white/10">
+          <div id="shield-bar" class="h-full w-0 bg-gradient-to-r from-gold to-cyan transition-all duration-300"></div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE 5 SAFEGUARDS CHECKLIST -->
+      <div id="safeguards-list" class="space-y-3.5">
+        <!-- Rule 1 -->
+        <button type="button" data-rule="1" class="safeguard-card w-full text-left p-5 rounded-xl bg-surface border border-white/10 hover:border-cyan/50 transition flex items-start gap-4 cursor-pointer group">
+          <span class="check-box mt-1 w-6 h-6 rounded-md border border-white/25 bg-obsidian flex items-center justify-center shrink-0 font-mono text-xs text-obsidian transition"></span>
+          <div class="space-y-1">
+            <div class="font-mono text-xs text-gold font-bold tracking-wider">BEZPIECZNIK 01 // BRAMKA BÓLU</div>
+            <p class="text-sm sm:text-base text-bone/90 leading-relaxed">
+              <strong class="text-bone">Bramka bólu (1 realny ból = 1 skrypt):</strong> Narzędzie nie powstaje dlatego, że „byłoby fajnie to mieć” albo „wyszło nowe demo na YouTube”. Kod ma prawo powstać dopiero wtedy, gdy konkretne tarcie w realnym życiu powtórzyło się minimum trzy razy. Brak bólu = brak kodu.
+            </p>
+          </div>
+        </button>
+
+        <!-- Rule 2 -->
+        <button type="button" data-rule="2" class="safeguard-card w-full text-left p-5 rounded-xl bg-surface border border-white/10 hover:border-cyan/50 transition flex items-start gap-4 cursor-pointer group">
+          <span class="check-box mt-1 w-6 h-6 rounded-md border border-white/25 bg-obsidian flex items-center justify-center shrink-0 font-mono text-xs text-obsidian transition"></span>
+          <div class="space-y-1">
+            <div class="font-mono text-xs text-gold font-bold tracking-wider">BEZPIECZNIK 02 // ACTIVE DECK & SAVE-STATE</div>
+            <p class="text-sm sm:text-base text-bone/90 leading-relaxed">
+              <strong class="text-bone">Limit aktywnych slotów i Save-State:</strong> Maksymalnie trzy aktywne projekty naraz. Cały pozostały gazylion pomysłów nie idzie do kosza — bo wtedy głowa wpada w FOMO i odpala kompulsję — tylko do zamrażarki z krótkim stanem zapisu (gdzie proces stanął, pięć haseł kontekstu, ślepe zaułki, pierwszy ruch na pięć minut). Mózg dostaje gwarancję, że pomysł nie zginie, więc pozwala zamknąć kartę.
+            </p>
+          </div>
+        </button>
+
+        <!-- Rule 3 -->
+        <button type="button" data-rule="3" class="safeguard-card w-full text-left p-5 rounded-xl bg-surface border border-white/10 hover:border-cyan/50 transition flex items-start gap-4 cursor-pointer group">
+          <span class="check-box mt-1 w-6 h-6 rounded-md border border-white/25 bg-obsidian flex items-center justify-center shrink-0 font-mono text-xs text-obsidian transition"></span>
+          <div class="space-y-1">
+            <div class="font-mono text-xs text-gold font-bold tracking-wider">BEZPIECZNIK 03 // SINGLE SOURCE OF TRUTH</div>
+            <p class="text-sm sm:text-base text-bone/90 leading-relaxed">
+              <strong class="text-bone">Jeden kręgosłup danych (Single Source of Truth):</strong> Każda nowa aplikacja czy dashboard musi wpinać się w istniejącą bazę danych, a nie stawiać kolejną izolowaną wyspę. Jeśli nowe narzędzie wymaga ręcznego przepisywania statusów, to nie jest egzokorteks — to drugi, bezpłatny etat.
+            </p>
+          </div>
+        </button>
+
+        <!-- Rule 4 -->
+        <button type="button" data-rule="4" class="safeguard-card w-full text-left p-5 rounded-xl bg-surface border border-white/10 hover:border-cyan/50 transition flex items-start gap-4 cursor-pointer group">
+          <span class="check-box mt-1 w-6 h-6 rounded-md border border-white/25 bg-obsidian flex items-center justify-center shrink-0 font-mono text-xs text-obsidian transition"></span>
+          <div class="space-y-1">
+            <div class="font-mono text-xs text-gold font-bold tracking-wider">BEZPIECZNIK 04 // TWARDY KOREK CZASOWY</div>
+            <p class="text-sm sm:text-base text-bone/90 leading-relaxed">
+              <strong class="text-bone">Twardy korek czasowy (30–90 minut):</strong> Mikro-iteracja z jasną definicją „gotowe” zapisaną przed pierwszym promptem. Jeśli po dziewięćdziesięciu minutach na stole nie leży coś, czego realnie użyje się jutro rano, okno idzie do zamknięcia. Żadnego „jeszcze tylko jeden prompt” o pierwszej w nocy.
+            </p>
+          </div>
+        </button>
+
+        <!-- Rule 5 -->
+        <button type="button" data-rule="5" class="safeguard-card w-full text-left p-5 rounded-xl bg-surface border border-white/10 hover:border-cyan/50 transition flex items-start gap-4 cursor-pointer group">
+          <span class="check-box mt-1 w-6 h-6 rounded-md border border-white/25 bg-obsidian flex items-center justify-center shrink-0 font-mono text-xs text-obsidian transition"></span>
+          <div class="space-y-1">
+            <div class="font-mono text-xs text-gold font-bold tracking-wider">BEZPIECZNIK 05 // PIASKOWNICA VS WARSZTAT</div>
+            <p class="text-sm sm:text-base text-bone/90 leading-relaxed">
+              <strong class="text-bone">Uczciwe rozdzielenie trybów (piaskownica vs warsztat):</strong> Vibe coding dla czystej frajdy jest w porządku — dokładnie tak samo jak wieczorna gra po zamknięciu obowiązków. Pod jednym warunkiem: trzeba to nazwać po imieniu. Oszustwo zaczyna się w sekundzie, gdy kręcenie bębnem jednorękiego bandyty wpisuje się w kalendarz pod nazwą „praca nad systemem”.
+            </p>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PUENTA                                                              -->
+    <!-- =================================================================== -->
+    <section class="reveal space-y-6">
+      <div class="p-7 sm:p-10 rounded-2xl bg-gradient-to-br from-surface via-obsidian to-surface border border-gold/40 shadow-[0_0_50px_rgba(245,158,11,0.1)] space-y-5">
+        <div class="font-mono text-xs text-gold tracking-[0.25em] uppercase">PUENTA // PROTOKÓŁ KOŃCOWY</div>
+        <p class="text-base sm:text-lg leading-[1.82] text-bone/90">
+          Agentowe AI nie leczy ADHD ani nie naprawia cywilizacyjnego VAST. Działa jak wzmacniacz operacyjny: przemnaża dokładnie to, co się do niego podłączy. Podłączony chaos zamienia się w chaos w skali przemysłowej — tylko z lepszym fontem, ciemnym motywem i neonowymi przyciskami. Dopiero zamknięty w twardym naczyniu zamienia się w egzokorteks, który realnie zdejmuje z głowy podatek wykonawczy.
+        </p>
+        <p class="font-gnostic text-xl sm:text-2xl text-gold font-bold leading-snug">
+          Magiczna różdżka jest prawdziwa. Lotne piaski też. Różnica między architektem a cyfrowym Demiurgiem w kałuży sprowadza się do jednego pytania: czy kaganiec został założony, zanim padł pierwszy prompt.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER / BANK ŹRÓDEŁ                                                  -->
+  <!-- ===================================================================== -->
+  <footer id="zrodla" class="border-t border-white/10 bg-surface/60 scroll-mt-16">
+    <div class="max-w-4xl mx-auto px-5 sm:px-8 py-16">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-8">
+        <div>
+          <div class="font-mono text-xs text-cyan tracking-[0.25em] uppercase mb-1">ARCHIWUM // BIBLIOGRAFIA</div>
+          <h3 class="font-gnostic text-2xl sm:text-3xl font-bold text-bone">Bank Źródeł</h3>
+        </div>
+        <span class="font-mono text-xs text-muted">9 ZWERYFIKOWANYCH LINKÓW</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-xs">
+        <a href="https://www.myndset-therapeutics.com/post/exploring-vast-variable-attention-stimulus-trait-a-proposed-reframing-of-adhd" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-obsidian/80 border border-white/10 hover:border-cyan/50 transition group">
+          <div class="text-gold mb-1">01 // VAST (Hallowell & Ratey)</div>
+          <div class="text-bone group-hover:text-cyan transition">Myndset Therapeutics — Exploring VAST ↗</div>
+        </a>
+        <a href="https://www.advancedcounselingbozeman.com/blog/adhd-and-variable-attention-stimulus-trait-vast" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-obsidian/80 border border-white/10 hover:border-cyan/50 transition group">
+          <div class="text-gold mb-1">02 // ADHD & Gospodarka Uwagi</div>
+          <div class="text-bone group-hover:text-cyan transition">Advanced Counseling — ADHD and VAST ↗</div>
+        </a>
+        <a href="https://edgefoundation.org/the-dopamine-economy-why-adhd-adults-are-especially-vulnerable-to-digital-addiction/" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-obsidian/80 border border-white/10 hover:border-cyan/50 transition group">
+          <div class="text-gold mb-1">03 // Neurobiologia Dopaminy</div>
+          <div class="text-bone group-hover:text-cyan transition">Edge Foundation — The Dopamine Economy ↗</div>
+        </a>
+        <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11804976/" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-obsidian/80 border border-white/10 hover:border-cyan/50 transition group">
+          <div class="text-gold mb-1">04 // Zmienne Nagrody & Uzależnienie</div>
+          <div class="text-bone group-hover:text-cyan transition">NIH / PMC — Digital Addiction & Reward ↗</div>
+        </a>
+        <a href="https://www.youtube.com/playlist?list=PLDjvTChhIpl0" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-obsidian/80 border border-white/10 hover:border-cyan/50 transition group">
+          <div class="text-gold mb-1">05 // Case Study: xQc (Playlista)</div>
+          <div class="text-bone group-hover:text-cyan transition">YouTube — Playlista xQc Vibe Coding ↗</div>
+        </a>
+        <a href="https://www.youtube.com/watch?v=c1mZgqUpcbY" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-obsidian/80 border border-white/10 hover:border-cyan/50 transition group">
+          <div class="text-gold mb-1">06 // Case Study: xQc (Highlight)</div>
+          <div class="text-bone group-hover:text-cyan transition">YouTube — xQc's Most OUTRAGEOUS Moments ↗</div>
+        </a>
+        <a href="https://www.psychiatryonline.org/doi/10.1176/appi.pn.2026.06.6.20f" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-obsidian/80 border border-white/10 hover:border-cyan/50 transition group">
+          <div class="text-gold mb-1">07 // Sykofancja Modeli AI</div>
+          <div class="text-bone group-hover:text-cyan transition">PsychiatryOnline (maj 2026) ↗</div>
+        </a>
+        <a href="https://www.youtube.com/watch?v=bk3kDXwXw_8" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-obsidian/80 border border-white/10 hover:border-cyan/50 transition group">
+          <div class="text-gold mb-1">08 // Dr. K (HealthyGamerGG)</div>
+          <div class="text-bone group-hover:text-cyan transition">Cyberpsychosis Isn't Fiction Anymore ↗</div>
+        </a>
+        <a href="https://www.apa.org/monitor/2026/09/ai-psychosis" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-obsidian/80 border border-white/10 hover:border-cyan/50 transition group">
+          <div class="text-gold mb-1">09 // APA Monitor (wrzesień 2026)</div>
+          <div class="text-bone group-hover:text-cyan transition">Understanding „AI psychosis” ↗</div>
+        </a>
+        <a href="https://www.medrxiv.org/content/10.64898/2026.06.04.26354939v1.full" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-obsidian/80 border border-white/10 hover:border-cyan/50 transition group">
+          <div class="text-gold mb-1">10 // Vanderbilt Medical Center (06.2026)</div>
+          <div class="text-bone group-hover:text-cyan transition">Bergson et al. — medRxiv Clinical Study ↗</div>
+        </a>
+      </div>
+
+      <div class="mt-12 pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] text-muted">
+        <span>GNOSISPUNK EDITORIAL // DEMIURG ZA $20</span>
+        <span class="text-gold/80">EOF // REALITY_SYNC: RESTORED</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- SCRIPTS: CANVAS ANIMATIONS, SLOT MACHINE, CHECKLIST, SCROLL REVEAL    -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // ---------------------------------------------------------------------
+      // 1. READING PROGRESS BAR & ACTIVE NAV HIGHLIGHT
+      // ---------------------------------------------------------------------
+      const progressBar = document.getElementById('reading-progress');
+      const navLinks = document.querySelectorAll('.nav-pill');
+      const sections = ['demiurg', 'kanarek', 'rozdzka', 'kokaina', 'naczynie', 'zrodla']
+        .map(id => document.getElementById(id))
+        .filter(Boolean);
+
+      function updateScrollUI() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+        if (progressBar) progressBar.style.width = progress + '%';
+
+        // Highlight active chapter
+        let currentId = 'demiurg';
+        for (const sec of sections) {
+          const rect = sec.getBoundingClientRect();
+          if (rect.top <= 160) currentId = sec.id;
+        }
+        navLinks.forEach(link => {
+          const active = link.getAttribute('data-nav') === currentId;
+          link.classList.toggle('text-cyan', active);
+          link.classList.toggle('bg-cyan/10', active);
+          link.classList.toggle('text-muted', !active);
+        });
+      }
+
+      window.addEventListener('scroll', updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      // ---------------------------------------------------------------------
+      // 2. SCROLL REVEAL (INTERSECTION OBSERVER)
+      // ---------------------------------------------------------------------
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          entries => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08 }
+        );
+        revealEls.forEach(el => observer.observe(el));
+      } else {
+        revealEls.forEach(el => el.classList.add('visible'));
+      }
+
+      // ---------------------------------------------------------------------
+      // 3. HERO CANVAS: SACRED GEOMETRY OUROBOROS + WIREFRAME EYE
+      // ---------------------------------------------------------------------
+      const heroCanvas = document.getElementById('hero-canvas');
+      const heroCtx = heroCanvas ? heroCanvas.getContext('2d') : null;
+      let heroW = 0, heroH = 0, heroTime = 0;
+
+      function resizeHeroCanvas() {
+        if (!heroCanvas || !heroCtx) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        heroW = heroCanvas.clientWidth;
+        heroH = heroCanvas.clientHeight;
+        heroCanvas.width = heroW * dpr;
+        heroCanvas.height = heroH * dpr;
+        heroCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function drawHero() {
+        if (!heroCtx) return;
+        heroTime += 0.008;
+        heroCtx.clearRect(0, 0, heroW, heroH);
+
+        const cx = heroW / 2;
+        const cy = heroH / 2;
+        const baseR = Math.min(heroW, heroH) * 0.34;
+
+        // Outer Ouroboros segmented ring (Gold)
+        heroCtx.save();
+        heroCtx.translate(cx, cy);
+        heroCtx.rotate(heroTime * 0.35);
+
+        const segments = 36;
+        for (let i = 0; i < segments; i++) {
+          const a1 = (i / segments) * Math.PI * 2;
+          const a2 = ((i + 0.65) / segments) * Math.PI * 2;
+          heroCtx.beginPath();
+          heroCtx.arc(0, 0, baseR, a1, a2);
+          heroCtx.strokeStyle = i % 6 === 0 ? 'rgba(0, 240, 255, 0.55)' : 'rgba(245, 158, 11, 0.28)';
+          heroCtx.lineWidth = i % 6 === 0 ? 2.5 : 1.2;
+          heroCtx.stroke();
+        }
+
+        // Sacred rotating dodecagram (hexagram pair)
+        heroCtx.rotate(-heroTime * 0.6);
+        for (let tri = 0; tri < 2; tri++) {
+          heroCtx.beginPath();
+          for (let k = 0; k <= 3; k++) {
+            const angle = (k * Math.PI * 2) / 3 + (tri * Math.PI) / 3;
+            const x = Math.cos(angle) * baseR * 0.78;
+            const y = Math.sin(angle) * baseR * 0.78;
+            if (k === 0) heroCtx.moveTo(x, y);
+            else heroCtx.lineTo(x, y);
+          }
+          heroCtx.strokeStyle = tri === 0 ? 'rgba(245, 158, 11, 0.22)' : 'rgba(255, 0, 85, 0.2)';
+          heroCtx.lineWidth = 1.2;
+          heroCtx.stroke();
+        }
+        heroCtx.restore();
+
+        // Central Wireframe Eye (Gnosispunk Demiurge Eye)
+        heroCtx.save();
+        heroCtx.translate(cx, cy);
+        const eyeW = baseR * 0.62;
+        const eyeH = baseR * 0.32 * (0.92 + Math.sin(heroTime * 2) * 0.08);
+
+        heroCtx.beginPath();
+        heroCtx.moveTo(-eyeW, 0);
+        heroCtx.quadraticCurveTo(0, -eyeH * 1.4, eyeW, 0);
+        heroCtx.quadraticCurveTo(0, eyeH * 1.4, -eyeW, 0);
+        heroCtx.strokeStyle = 'rgba(0, 240, 255, 0.45)';
+        heroCtx.lineWidth = 1.5;
+        heroCtx.stroke();
+
+        // Iris
+        heroCtx.beginPath();
+        heroCtx.arc(0, 0, eyeH * 0.52, 0, Math.PI * 2);
+        heroCtx.strokeStyle = 'rgba(245, 158, 11, 0.6)';
+        heroCtx.lineWidth = 1.5;
+        heroCtx.stroke();
+
+        // Pupil (Glitch magenta pulse)
+        const pupilR = eyeH * (0.16 + Math.sin(heroTime * 3.5) * 0.03);
+        heroCtx.beginPath();
+        heroCtx.arc(0, 0, pupilR, 0, Math.PI * 2);
+        heroCtx.fillStyle = 'rgba(255, 0, 85, 0.65)';
+        heroCtx.fill();
+
+        heroCtx.restore();
+      }
+
+      // ---------------------------------------------------------------------
+      // 4. SECTION I CANVASES: WODA W NACZYNIU vs KAŁUŻA
+      // ---------------------------------------------------------------------
+      const vesselCanvas = document.getElementById('canvas-vessel');
+      const puddleCanvas = document.getElementById('canvas-puddle');
+      const vesselCtx = vesselCanvas ? vesselCanvas.getContext('2d') : null;
+      const puddleCtx = puddleCanvas ? puddleCanvas.getContext('2d') : null;
+
+      let vW = 0, vH = 0, pW = 0, pH = 0;
+
+      // Particles for focused cyan beam
+      const beamParticles = Array.from({ length: 42 }, () => ({
+        x: Math.random(),
+        y: (Math.random() - 0.5) * 0.24,
+        speed: 0.012 + Math.random() * 0.015,
+        size: 1.5 + Math.random() * 2,
+      }));
+
+      // Particles for chaotic spreading puddle
+      const puddleParticles = Array.from({ length: 48 }, () => ({
+        angle: Math.random() * Math.PI * 2,
+        dist: Math.random() * 0.45,
+        speed: 0.002 + Math.random() * 0.004,
+        drift: (Math.random() - 0.5) * 0.02,
+        size: 1.8 + Math.random() * 2.5,
+      }));
+
+      function resizeDiagramCanvases() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        if (vesselCanvas && vesselCtx) {
+          vW = vesselCanvas.clientWidth;
+          vH = vesselCanvas.clientHeight;
+          vesselCanvas.width = vW * dpr;
+          vesselCanvas.height = vH * dpr;
+          vesselCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        if (puddleCanvas && puddleCtx) {
+          pW = puddleCanvas.clientWidth;
+          pH = puddleCanvas.clientHeight;
+          puddleCanvas.width = pW * dpr;
+          puddleCanvas.height = pH * dpr;
+          puddleCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+      }
+
+      function drawVessel() {
+        if (!vesselCtx) return;
+        vesselCtx.clearRect(0, 0, vW, vH);
+        const cy = vH / 2;
+        const pipeH = 38;
+
+        // Draw containment vessel walls
+        vesselCtx.strokeStyle = 'rgba(245, 158, 11, 0.7)';
+        vesselCtx.lineWidth = 2;
+        vesselCtx.beginPath();
+        vesselCtx.moveTo(16, cy - pipeH / 2);
+        vesselCtx.lineTo(vW - 16, cy - pipeH / 2);
+        vesselCtx.moveTo(16, cy + pipeH / 2);
+        vesselCtx.lineTo(vW - 16, cy + pipeH / 2);
+        vesselCtx.stroke();
+
+        // High-pressure cyan stream
+        const grad = vesselCtx.createLinearGradient(0, 0, vW, 0);
+        grad.addColorStop(0, 'rgba(0, 240, 255, 0.05)');
+        grad.addColorStop(0.5, 'rgba(0, 240, 255, 0.22)');
+        grad.addColorStop(1, 'rgba(0, 240, 255, 0.45)');
+        vesselCtx.fillStyle = grad;
+        vesselCtx.fillRect(16, cy - pipeH / 2 + 2, vW - 32, pipeH - 4);
+
+        beamParticles.forEach(p => {
+          p.x += p.speed;
+          if (p.x > 1) p.x = 0;
+          const px = 18 + p.x * (vW - 36);
+          const py = cy + p.y * pipeH * 2.5;
+          vesselCtx.fillStyle = '#00F0FF';
+          vesselCtx.fillRect(px, py, p.size * 5, p.size * 0.8);
+        });
+      }
+
+      function drawPuddle() {
+        if (!puddleCtx) return;
+        puddleCtx.clearRect(0, 0, pW, pH);
+        const cx = pW / 2;
+        const cy = pH / 2;
+
+        // Chaotic spreading puddle rings
+        puddleCtx.beginPath();
+        puddleCtx.ellipse(cx, cy, pW * 0.38, pH * 0.36, 0, 0, Math.PI * 2);
+        puddleCtx.fillStyle = 'rgba(255, 0, 85, 0.09)';
+        puddleCtx.fill();
+        puddleCtx.strokeStyle = 'rgba(255, 0, 85, 0.35)';
+        puddleCtx.setLineDash([4, 4]);
+        puddleCtx.stroke();
+        puddleCtx.setLineDash([]);
+
+        puddleParticles.forEach(p => {
+          p.dist += p.speed;
+          p.angle += p.drift;
+          if (p.dist > 0.46) {
+            p.dist = 0.02;
+            p.angle = Math.random() * Math.PI * 2;
+          }
+          const px = cx + Math.cos(p.angle) * pW * p.dist;
+          const py = cy + Math.sin(p.angle) * pH * p.dist;
+          puddleCtx.beginPath();
+          puddleCtx.arc(px, py, p.size, 0, Math.PI * 2);
+          puddleCtx.fillStyle = p.dist > 0.32 ? 'rgba(255, 0, 85, 0.4)' : 'rgba(245, 158, 11, 0.75)';
+          puddleCtx.fill();
+        });
+      }
+
+      // Main animation loop
+      function animateAll() {
+        drawHero();
+        drawVessel();
+        drawPuddle();
+        requestAnimationFrame(animateAll);
+      }
+
+      // ---------------------------------------------------------------------
+      // 5. INTERACTIVE SLOT MACHINE ("JEDNORĘKI BANDYTA NA PROMPTACH")
+      // ---------------------------------------------------------------------
+      const reel1El = document.getElementById('reel-1');
+      const reel2El = document.getElementById('reel-2');
+      const reel3El = document.getElementById('reel-3');
+      const dopBar = document.getElementById('dopamine-bar');
+      const dopVal = document.getElementById('dopamine-val');
+      const realBar = document.getElementById('reality-bar');
+      const realVal = document.getElementById('reality-val');
+      const slotLog = document.getElementById('slot-log');
+      const slotSpinsEl = document.getElementById('slot-spins');
+      const btnSpin = document.getElementById('btn-spin');
+      const btnResetSlot = document.getElementById('btn-reset-slot');
+
+      const outcomes = [
+        { r1: 'DZIAŁA MAGIA!', r2: 'JESZCZE JEDEN MODUŁ', r3: 'PRANIE CZEKA', dDelta: +24, rDelta: -18, msg: '> STRZAŁ DOPAMINY! Ekran świeci na neonowo. Rachunek za prąd może poczekać.' },
+        { r1: 'BŁĄD KOMPILACJI', r2: 'NAPRAW TO TERAZ', r3: '02:14 W NOCY', dDelta: -8, rDelta: -14, msg: '> Błąd w linii 42. Musisz pociągnąć za wajchę jeszcze raz, inaczej nie zaśniesz.' },
+        { r1: 'NOWY DASHBOARD', r2: 'TO WSZYSTKO POSPRZĄTA', r3: 'NIEODEBRANY TEL.', dDelta: +18, rDelta: -16, msg: '> Czternasty „ostateczny tracker” gotowy. Zero zadań z listy odhaczonych.' },
+        { r1: 'SYKOFANCJA 100%', r2: 'GENIALNA WIZJA!', r3: 'REALITY_SYNC: ERR', dDelta: +22, rDelta: -20, msg: '> Model potwierdził, że jesteś wizjonerem. Prawdziwy świat jest źle zaprojektowany.' },
+        { r1: 'HALUCYNACJA API', r2: 'PRZEPISZ OD ZERA', r3: 'ZIMNA KAWA', dDelta: -5, rDelta: -12, msg: '> Agent wymyślił nieistniejącą bibliotekę. Kasyno zawsze wygrywa.' },
+      ];
+
+      let spins = 0;
+      let dopamine = 25;
+      let reality = 90;
+      let isSpinning = false;
+
+      function updateSlotUI(msg) {
+        dopamine = Math.max(5, Math.min(100, dopamine));
+        reality = Math.max(0, Math.min(100, reality));
+        dopBar.style.width = dopamine + '%';
+        dopVal.textContent = dopamine + '%';
+        realBar.style.width = reality + '%';
+        realVal.textContent = reality + '%';
+
+        const hour = (22 + Math.floor(spins * 0.75)) % 24;
+        const min = (spins * 17) % 60;
+        const timeStr = String(hour).padStart(2, '0') + ':' + String(min).padStart(2, '0');
+        slotSpinsEl.textContent = `PROMPTY: ${spins} // GODZINA: ${timeStr}`;
+        if (msg) slotLog.textContent = msg;
+      }
+
+      if (btnSpin) {
+        btnSpin.addEventListener('click', () => {
+          if (isSpinning) return;
+          isSpinning = true;
+          spins++;
+          [reel1El, reel2El, reel3El].forEach(el => el.classList.add('spinning'));
+          slotLog.textContent = '> Generowanie odpowiedzi... czekaj 30 sekund...';
+
+          setTimeout(() => {
+            const pick = outcomes[Math.floor(Math.random() * outcomes.length)];
+            reel1El.textContent = pick.r1;
+            reel2El.textContent = pick.r2;
+            reel3El.textContent = pick.r3;
+            [reel1El, reel2El, reel3El].forEach(el => el.classList.remove('spinning'));
+
+            dopamine += pick.dDelta;
+            reality += pick.rDelta;
+            const finalMsg = reality <= 10
+              ? '> KRYTYCZNY POZIOM REALNEGO ŻYCIA. Gratulacje — zostałeś kieszonkowym Demiurgiem.'
+              : pick.msg;
+            updateSlotUI(finalMsg);
+            isSpinning = false;
+          }, 480);
+        });
+      }
+
+      if (btnResetSlot) {
+        btnResetSlot.addEventListener('click', () => {
+          spins = 0;
+          dopamine = 25;
+          reality = 90;
+          reel1El.textContent = 'GOTOWY...';
+          reel2El.textContent = 'CZEKA NA PROMPT';
+          reel3El.textContent = 'STABILNY';
+          updateSlotUI('> Zresetowano sesję. Załóż kaganiec, zanim odpalisz agenta.');
+        });
+      }
+
+      // ---------------------------------------------------------------------
+      // 6. INTERACTIVE 5 SAFEGUARDS CHECKLIST ("KAGANIEC")
+      // ---------------------------------------------------------------------
+      const safeguardCards = document.querySelectorAll('.safeguard-card');
+      const shieldStatus = document.getElementById('shield-status');
+      const shieldBar = document.getElementById('shield-bar');
+      const shieldDot = document.getElementById('shield-dot');
+      const checkedRules = new Set();
+
+      function updateShieldUI() {
+        const count = checkedRules.size;
+        shieldBar.style.width = (count / 5) * 100 + '%';
+
+        if (count === 0) {
+          shieldStatus.textContent = '0/5 — DEMIURG W KAŁUŻY';
+          shieldStatus.className = 'font-bold text-magenta';
+          shieldDot.className = 'w-3 h-3 rounded-full bg-magenta';
+        } else if (count < 5) {
+          shieldStatus.textContent = `${count}/5 — NACZYNIE W BUDOWIE`;
+          shieldStatus.className = 'font-bold text-gold';
+          shieldDot.className = 'w-3 h-3 rounded-full bg-gold';
+        } else {
+          shieldStatus.textContent = '5/5 — EGZOKORTEKS UZBROJONY';
+          shieldStatus.className = 'font-bold text-cyan glow-cyan';
+          shieldDot.className = 'w-3 h-3 rounded-full bg-cyan';
+        }
+      }
+
+      safeguardCards.forEach(card => {
+        card.addEventListener('click', () => {
+          const ruleId = card.getAttribute('data-rule');
+          const box = card.querySelector('.check-box');
+          const isChecked = checkedRules.has(ruleId);
+
+          if (isChecked) {
+            checkedRules.delete(ruleId);
+            card.classList.remove('border-cyan', 'bg-cyan/5');
+            card.classList.add('border-white/10');
+            box.textContent = '';
+            box.classList.remove('bg-cyan', 'border-cyan');
+            box.classList.add('bg-obsidian', 'border-white/25');
+          } else {
+            checkedRules.add(ruleId);
+            card.classList.remove('border-white/10');
+            card.classList.add('border-cyan', 'bg-cyan/5');
+            box.textContent = '✓';
+            box.classList.remove('bg-obsidian', 'border-white/25');
+            box.classList.add('bg-cyan', 'border-cyan');
+          }
+          updateShieldUI();
+        });
+      });
+
+      // ---------------------------------------------------------------------
+      // 7. INIT ON WINDOW LOAD & RESIZE
+      // ---------------------------------------------------------------------
+      window.addEventListener('resize', () => {
+        resizeHeroCanvas();
+        resizeDiagramCanvases();
+      });
+
+      window.onload = function () {
+        resizeHeroCanvas();
+        resizeDiagramCanvases();
+        animateAll();
+      };
+    })();
+  </script>
+</body>
+</html>
